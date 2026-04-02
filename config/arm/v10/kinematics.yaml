@@ -1,0 +1,92 @@
+# =============================================================================
+# OpenArm V10 Kinematics Configuration
+# =============================================================================
+# Extracted from openarm_description URDF for YAML-driven parameterization
+# Reference: OpenArm V10 bimanual specification
+# Motor series: Damiao DM-J8009 (J1-J4), DM-J4340 (J5-J6), DM-J4310 (J7)
+#
+# Usage in Xacro:
+#   <xacro:property name="kinematics"
+#     value="${xacro.load_yaml('$(find openarm_description)/config/arm/v10/kinematics.yaml')}"/>
+#   Then access: ${kinematics['joint1']['origin_xyz']}
+# =============================================================================
+
+# --- Joint Definitions ---
+# Each joint specifies:
+#   origin_xyz:  Translation from parent link (meters)
+#   origin_rpy:  Rotation from parent link (radians)
+#   axis:        Joint rotation axis
+#   type:        Joint type (revolute, fixed, prismatic)
+
+joint1:
+  # Shoulder Yaw (base rotation)
+  origin_xyz: [0.0, 0.0, 0.1045]
+  origin_rpy: [0.0, 0.0, 0.0]
+  axis: [0, 0, 1]
+  type: revolute
+  motor: DM-J8009
+
+joint2:
+  # Shoulder Pitch
+  origin_xyz: [0.0, 0.0, 0.0]
+  origin_rpy: [0.0, 0.0, 0.0]
+  axis: [0, 1, 0]
+  type: revolute
+  motor: DM-J8009
+
+joint3:
+  # Shoulder Roll
+  origin_xyz: [0.0, 0.0, -0.256]
+  origin_rpy: [0.0, 0.0, 0.0]
+  axis: [0, 0, 1]
+  type: revolute
+  motor: DM-J8009
+
+joint4:
+  # Elbow Pitch
+  origin_xyz: [0.0, 0.0, 0.0]
+  origin_rpy: [0.0, 0.0, 0.0]
+  axis: [0, 1, 0]
+  type: revolute
+  motor: DM-J8009
+
+joint5:
+  # Wrist Yaw
+  origin_xyz: [0.0, 0.0, -0.210]
+  origin_rpy: [0.0, 0.0, 0.0]
+  axis: [0, 0, 1]
+  type: revolute
+  motor: DM-J4340
+
+joint6:
+  # Wrist Pitch
+  origin_xyz: [0.0, 0.0, 0.0]
+  origin_rpy: [0.0, 0.0, 0.0]
+  axis: [0, 1, 0]
+  type: revolute
+  motor: DM-J4340
+
+joint7:
+  # Wrist Roll
+  origin_xyz: [0.0, 0.0, -0.100]
+  origin_rpy: [0.0, 0.0, 0.0]
+  axis: [0, 0, 1]
+  type: revolute
+  motor: DM-J4310
+
+# --- Arm Mounting (relative to body_link0) ---
+# Bimanual configuration: left and right arm mount offsets
+arm_mounting:
+  left:
+    origin_xyz: [0.0, 0.112, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+  right:
+    origin_xyz: [0.0, -0.112, 0.0]
+    origin_rpy: [0.0, 0.0, 0.0]
+
+# --- End-Effector ---
+ee:
+  # Gripper mount (fixed joint from link7)
+  gripper_mount:
+    origin_xyz: [0.0, 0.0, -0.070]
+    origin_rpy: [0.0, 0.0, 0.0]

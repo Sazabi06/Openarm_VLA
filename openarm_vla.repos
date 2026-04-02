@@ -1,0 +1,46 @@
+# =============================================================================
+# OpenArm VLA Workspace (.repos)
+# =============================================================================
+# Full stack: description + CAN + hardware + VLA bridge + OpenPI
+#
+# Usage:
+#   mkdir -p ~/openarm_ws/src && cd ~/openarm_ws/src
+#   vcs import < openarm_vla.repos
+#   cd .. && rosdep install --from-paths src --ignore-src -r -y
+#   colcon build
+# =============================================================================
+
+repositories:
+  # --- Core OpenArm ---
+  openarm:
+    type: git
+    url: https://github.com/enactic/openarm.git
+    version: main
+
+  openarm_can:
+    type: git
+    url: https://github.com/enactic/openarm_can.git
+    version: main
+
+  openarm_hardware:
+    type: git
+    url: https://github.com/enactic/openarm_hardware.git
+    version: main
+
+  openarm_description:
+    type: git
+    url: https://github.com/Sazabi06/openarm_description.git  # Your fork
+    version: main
+
+  # --- VLA Control ---
+  openarm_vla_control:
+    type: git
+    url: https://github.com/Sazabi06/Openarm-ROS2-robot-control.git
+    version: main
+
+  # --- VLA Inference (optional — requires GPU) ---
+  # Uncomment when ready for real VLA model deployment:
+  # openpi:
+  #   type: git
+  #   url: https://github.com/Physical-Intelligence/openpi.git
+  #   version: main

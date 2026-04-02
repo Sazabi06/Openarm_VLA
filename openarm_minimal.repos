@@ -1,0 +1,31 @@
+# =============================================================================
+# OpenArm Minimal Workspace (.repos)
+# =============================================================================
+# Description + CAN driver only — for basic robot bringup without VLA
+#
+# Usage:
+#   mkdir -p ~/openarm_ws/src && cd ~/openarm_ws/src
+#   vcs import < openarm_minimal.repos
+#   cd .. && colcon build
+# =============================================================================
+
+repositories:
+  openarm:
+    type: git
+    url: https://github.com/enactic/openarm.git
+    version: main
+
+  openarm_can:
+    type: git
+    url: https://github.com/enactic/openarm_can.git
+    version: main
+
+  openarm_hardware:
+    type: git
+    url: https://github.com/enactic/openarm_hardware.git
+    version: main
+
+  openarm_description:
+    type: git
+    url: https://github.com/Sazabi06/openarm_description.git  # Your fork
+    version: main

@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<!--
+  OpenArm Complete Robot with Camera and Grippers
+  Issue #4: Full TF tree — arms + grippers + head camera
+  
+  This file assembles the complete robot by including:
+  1. Base bimanual URDF (upstream openarm_description)
+  2. Gripper macro (both arms)
+  3. Head camera mount
+
+  Usage:
+    xacro openarm_complete.xacro
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="openarm_complete">
+
+  <!-- Include base OpenArm bimanual URDF -->
+  <xacro:include filename="$(find openarm)/urdf/openarm_bimanual.urdf.xacro"/>
+
+  <!-- Include gripper macro -->
+  <xacro:include filename="$(find openarm_vla_control)/urdf/ee/openarm_gripper_macro.xacro"/>
+
+  <!-- ===================== Grippers ===================== -->
+  <!-- Left arm gripper -->
+  <xacro:openarm_gripper prefix="openarm_left_" parent_link="left_openarm_link7"/>
+  
+  <!-- Right arm gripper -->
+  <xacro:openarm_gripper prefix="openarm_right_" parent_link="right_openarm_link7"/>
+
+  <!-- ===================== Head Camera ===================== -->
+  <!-- Camera mounting parameters (override with launch args) -->
+  <xacro:arg name="camera_x" default="0.0"/>
+  <xacro:arg name="camera_y" default="0.0"/>
+  <xacro:arg name="camera_z" default="0.5"/>
+  <xacro:arg name="camera_roll" default="0.0"/>
+  <xacro:arg name="camera_pitch" default="0.26"/>
+  <xacro:arg name="camera_yaw" default="0.0"/>
+
+  <!-- Camera mount link -->
+  <link name="head_camera_mount">
+    <visual>
+      <geometry><box size="0.05 0.05 0.02"/></geometry>
+      <material name="dark_grey"><color rgba="0.2 0.2 0.2 1.0"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="0.05 0.05 0.02"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="head_camera_mount_joint" type="fixed">
+    <parent link="openarm_body_link0"/>
+    <child link="head_camera_mount"/>
+    <origin xyz="$(arg camera_x) $(arg camera_y) $(arg camera_z)"
+            rpy="$(arg camera_roll) $(arg camera_pitch) $(arg camera_yaw)"/>
+  </joint>
+
+  <!-- Camera body -->
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.09 0.025 0.025"/></geometry>
+      <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="0.09 0.025 0.025"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="head_camera_mount"/>
+    <child link="camera_link"/>
+    <origin xyz="0 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Camera optical frames (for RealSense driver) -->
+  <link name="camera_color_frame"/>
+  <joint name="camera_color_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_color_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <link name="camera_depth_frame"/>
+  <joint name="camera_depth_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_depth_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+</robot>

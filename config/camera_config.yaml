@@ -1,0 +1,45 @@
+# RealSense D435/D455 Configuration
+# This file is loaded by rs_launch.py yaml_to_dict — must be a flat dict
+# (no ros__parameters: wrapper, no namespace key)
+
+# Device settings
+serial_no: ''  # Auto-detect
+usb_port_id: ''  # Auto-detect
+device_type: 'd435'  # or 'd455'
+
+# Camera settings
+color_width: 640
+color_height: 480
+color_fps: 30
+
+depth_width: 640
+depth_height: 480
+depth_fps: 30
+
+# Enable streams
+enable_color: true
+enable_depth: true
+enable_infra1: false
+enable_infra2: false
+
+# Point cloud
+pointcloud.enable: true
+pointcloud.stream_filter: 2  # 0=Color, 1=Infrared, 2=Depth
+pointcloud.stream_index_filter: 0
+
+# Alignment
+align_depth.enable: true
+
+# Filters
+decimation_filter.enable: false
+spatial_filter.enable: true
+temporal_filter.enable: true
+
+# TF frames — let the driver use its defaults.
+# The driver prepends camera_name ("camera") to all frame IDs,
+# so base_frame_id "camera_link" becomes "camera_camera_link".
+# Our static TF publisher connects openarm_body_link0 -> camera_camera_link.
+
+# Publishing rate
+publish_tf: true
+tf_publish_rate: 10.0

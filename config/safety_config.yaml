@@ -1,0 +1,64 @@
+# Bimanual Arm Safety Configuration
+
+# Velocity limits (rad/s)
+max_velocity: 1.0
+
+# Acceleration limits (rad/s^2)
+max_acceleration: 2.0
+
+# Confirmation required before execution
+confirmation_required: true
+
+# Velocity scaling factor (0.0-1.0)
+velocity_scaling: 0.5
+
+# Emergency stop timeout (seconds)
+emergency_stop_timeout: 0.5
+
+# Default trajectory execution time (seconds)
+trajectory_duration: 3.0
+
+# Joint limits configuration
+joint_limits:
+  joint1:
+    lower: -3.14159  # -pi
+    upper: 3.14159   # pi
+    velocity: 2.0
+    effort: 100.0
+  joint2:
+    lower: -2.0
+    upper: 2.0
+    velocity: 2.0
+    effort: 100.0
+  joint3:
+    lower: -3.14159
+    upper: 3.14159
+    velocity: 2.0
+    effort: 100.0
+  joint4:
+    lower: -2.0
+    upper: 2.0
+    velocity: 2.0
+    effort: 100.0
+  joint5:
+    lower: -3.14159
+    upper: 3.14159
+    velocity: 2.0
+    effort: 100.0
+  joint6:
+    lower: -2.0
+    upper: 2.0
+    velocity: 2.0
+    effort: 100.0
+  joint7:
+    lower: -3.14159
+    upper: 3.14159
+    velocity: 2.0
+    effort: 100.0
+
+# Gripper limits (meters)
+gripper_limits:
+  lower: 0.0
+  upper: 0.044
+  velocity: 0.1
+  effort: 10.0

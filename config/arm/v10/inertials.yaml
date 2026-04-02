@@ -1,0 +1,123 @@
+# =============================================================================
+# OpenArm V10 Inertial Parameters
+# =============================================================================
+# Source: Estimated from CAD geometry and motor specifications
+# Motor weights: DM-J8009 (~0.47kg), DM-J4340 (~0.25kg), DM-J4310 (~0.15kg)
+#
+# NOTE: These are PLACEHOLDER values. For accurate simulation/control,
+# replace with values exported from SolidWorks/Fusion360 CAD model.
+# Inertia tensors should be computed at the link's center of mass.
+#
+# Usage in Xacro:
+#   <xacro:property name="inertials"
+#     value="${xacro.load_yaml('$(find openarm_description)/config/arm/v10/inertials.yaml')}"/>
+#   Then: <mass value="${inertials['link1']['mass']}"/>
+# =============================================================================
+
+link1:
+  # Shoulder link (contains DM-J8009)
+  mass: 0.80     # kg
+  origin_xyz: [0.0, 0.0, -0.05]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.002
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.002
+  iyz: 0.0
+  izz: 0.001
+
+link2:
+  # Upper arm link (contains DM-J8009)
+  mass: 0.75
+  origin_xyz: [0.0, 0.0, -0.128]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.005
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.005
+  iyz: 0.0
+  izz: 0.001
+
+link3:
+  # Upper arm link (contains DM-J8009)
+  mass: 0.65
+  origin_xyz: [0.0, 0.0, -0.05]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.002
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.002
+  iyz: 0.0
+  izz: 0.001
+
+link4:
+  # Forearm link (contains DM-J8009)
+  mass: 0.60
+  origin_xyz: [0.0, 0.0, -0.105]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.003
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.003
+  iyz: 0.0
+  izz: 0.001
+
+link5:
+  # Wrist link (contains DM-J4340)
+  mass: 0.40
+  origin_xyz: [0.0, 0.0, -0.04]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.001
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.001
+  iyz: 0.0
+  izz: 0.0005
+
+link6:
+  # Wrist link (contains DM-J4340)
+  mass: 0.35
+  origin_xyz: [0.0, 0.0, -0.035]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.0008
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.0008
+  iyz: 0.0
+  izz: 0.0004
+
+link7:
+  # End-effector link (contains DM-J4310)
+  mass: 0.25
+  origin_xyz: [0.0, 0.0, -0.035]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.0004
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.0004
+  iyz: 0.0
+  izz: 0.0002
+
+# --- Gripper ---
+gripper:
+  mass: 0.15
+  origin_xyz: [0.0, 0.0, -0.02]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.0002
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.0002
+  iyz: 0.0
+  izz: 0.0001
+
+# --- Head Camera Mount ---
+head_camera:
+  mass: 0.10    # RealSense D435 ~72g + mount
+  origin_xyz: [0.0, 0.0, 0.0]
+  origin_rpy: [0.0, 0.0, 0.0]
+  ixx: 0.001
+  ixy: 0.0
+  ixz: 0.0
+  iyy: 0.001
+  iyz: 0.0
+  izz: 0.001

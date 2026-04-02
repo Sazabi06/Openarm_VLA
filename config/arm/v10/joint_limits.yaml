@@ -1,0 +1,71 @@
+# =============================================================================
+# OpenArm V10 Joint Limits Configuration
+# =============================================================================
+# Source: Damiao motor datasheets + safety_config.yaml
+# Motor series: DM-J8009 (J1-J4), DM-J4340 (J5-J6), DM-J4310 (J7)
+#
+# WARNING: These limits are for OpenArm (Damiao motors), NOT OpenArmX (Robstride).
+# Do NOT copy values from openarmx_description.
+#
+# Usage in Xacro:
+#   <xacro:property name="joint_limits"
+#     value="${xacro.load_yaml('$(find openarm_description)/config/arm/v10/joint_limits.yaml')}"/>
+#   Then: <limit lower="${joint_limits['joint1']['lower']}" .../>
+# =============================================================================
+
+joint1:
+  # Shoulder Yaw — DM-J8009
+  lower: -3.14159    # -π rad
+  upper:  3.14159    # +π rad
+  velocity: 2.0      # rad/s (conservative)
+  effort: 100.0      # Nm (DM-J8009 peak ~9 Nm × gear ratio)
+
+joint2:
+  # Shoulder Pitch — DM-J8009
+  lower: -2.0        # rad (mechanical stop)
+  upper:  2.0        # rad
+  velocity: 2.0
+  effort: 100.0
+
+joint3:
+  # Shoulder Roll — DM-J8009
+  lower: -3.14159
+  upper:  3.14159
+  velocity: 2.0
+  effort: 100.0
+
+joint4:
+  # Elbow Pitch — DM-J8009
+  lower: -2.0
+  upper:  2.0
+  velocity: 2.0
+  effort: 100.0
+
+joint5:
+  # Wrist Yaw — DM-J4340
+  lower: -3.14159
+  upper:  3.14159
+  velocity: 2.0
+  effort: 100.0
+
+joint6:
+  # Wrist Pitch — DM-J4340
+  lower: -2.0
+  upper:  2.0
+  velocity: 2.0
+  effort: 100.0
+
+joint7:
+  # Wrist Roll — DM-J4310
+  lower: -3.14159
+  upper:  3.14159
+  velocity: 2.0
+  effort: 100.0
+
+# --- Gripper ---
+finger_joint1:
+  # Linear gripper — position in meters
+  lower: 0.0         # Fully closed
+  upper: 0.044       # Fully open (44 mm)
+  velocity: 0.1      # m/s
+  effort: 10.0       # N
