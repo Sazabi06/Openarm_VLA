@@ -1,0 +1,7 @@
+# Command impedance controller payload mass
+
+float64 mass_kg          # Target payload mass (1.5 = full load)
+float64 ramp_duration_s  # LPF time constant (0.5)
+---
+bool    success
+string  message

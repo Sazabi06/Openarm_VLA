@@ -1,0 +1,11 @@
+# Request VLA inference for pick-and-place target poses
+
+sensor_msgs/Image rgb_image       # Current camera frame
+string task_prompt                # Natural language task instruction
+---
+geometry_msgs/PoseStamped grasp_pose
+geometry_msgs/PoseStamped place_pose
+bool   success
+string error_message
+float64 inference_time_ms
+float64 confidence_score          # Confidence score of the VLA model

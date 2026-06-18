@@ -1,0 +1,7 @@
+# Command impedance Cartesian Z stiffness
+
+float64 kp_z   # Stiff: 800, Compliant: 200
+float64 kd_z   # Stiff: 40, Compliant: 20
+---
+bool    success
+string  message
